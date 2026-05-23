@@ -10,7 +10,13 @@ import { Eye, EyeOff, Zap, Mail, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { loginSchema, type LoginInput } from "@/lib/validations";
 import { useAuthStore } from "@/store";
 import { toast } from "@/hooks/use-toast";
@@ -40,12 +46,20 @@ export default function LoginPage() {
       const json = await res.json();
 
       if (!res.ok) {
-        toast({ title: "Login failed", description: json.error, variant: "destructive" });
+        toast({
+          title: "Login failed",
+          description: json.error,
+          variant: "destructive",
+        });
         return;
       }
 
       setUser(json.user as AuthUser);
-      toast({ title: "Welcome back!", description: `Hello, ${json.user.name}`, variant: "success" });
+      toast({
+        title: "Welcome back!",
+        description: `Hello, ${json.user.name}`,
+        variant: "success",
+      });
       router.push("/dashboard");
       router.refresh();
     } catch {
@@ -76,7 +90,8 @@ export default function LoginPage() {
               <span className="text-white/70">effortlessly.</span>
             </h2>
             <p className="mt-4 text-white/70 text-lg">
-              CRM, booking, and finance — all in one place for freelancers and small businesses.
+              CRM, booking, and finance — all in one place for freelancers and
+              small businesses.
             </p>
           </motion.div>
 
@@ -101,7 +116,9 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <p className="text-white/40 text-sm">© 2024 ClientFlow. All rights reserved.</p>
+        <p className="text-white/40 text-sm">
+          © 2026 ClientFlow. All rights reserved.
+        </p>
       </div>
 
       {/* Right Panel */}
@@ -122,7 +139,9 @@ export default function LoginPage() {
           <Card className="border-0 shadow-none">
             <CardHeader className="px-0">
               <CardTitle className="text-2xl font-bold">Welcome back</CardTitle>
-              <CardDescription>Sign in to your ClientFlow account</CardDescription>
+              <CardDescription>
+                Sign in to your ClientFlow account
+              </CardDescription>
             </CardHeader>
             <CardContent className="px-0">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -139,7 +158,9 @@ export default function LoginPage() {
                     />
                   </div>
                   {errors.email && (
-                    <p className="text-destructive text-sm">{errors.email.message}</p>
+                    <p className="text-destructive text-sm">
+                      {errors.email.message}
+                    </p>
                   )}
                 </div>
 
@@ -161,11 +182,17 @@ export default function LoginPage() {
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     >
-                      {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                      {showPassword ? (
+                        <EyeOff className="size-4" />
+                      ) : (
+                        <Eye className="size-4" />
+                      )}
                     </button>
                   </div>
                   {errors.password && (
-                    <p className="text-destructive text-sm">{errors.password.message}</p>
+                    <p className="text-destructive text-sm">
+                      {errors.password.message}
+                    </p>
                   )}
                 </div>
 
@@ -178,21 +205,32 @@ export default function LoginPage() {
                     <span className="w-full border-t" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">or</span>
+                    <span className="bg-background px-2 text-muted-foreground">
+                      or
+                    </span>
                   </div>
                 </div>
 
                 <div className="rounded-lg border border-dashed p-4 text-center">
-                  <p className="text-sm text-muted-foreground mb-2">Try the demo account</p>
-                  <code className="text-xs bg-muted px-2 py-1 rounded">demo@clientflow.app</code>
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Try the demo account
+                  </p>
+                  <code className="text-xs bg-muted px-2 py-1 rounded">
+                    demo@clientflow.app
+                  </code>
                   <span className="text-xs text-muted-foreground mx-2">/</span>
-                  <code className="text-xs bg-muted px-2 py-1 rounded">Demo1234!</code>
+                  <code className="text-xs bg-muted px-2 py-1 rounded">
+                    Demo1234!
+                  </code>
                 </div>
               </form>
 
               <p className="mt-6 text-center text-sm text-muted-foreground">
                 Don&apos;t have an account?{" "}
-                <Link href="/register" className="font-medium text-primary hover:underline">
+                <Link
+                  href="/register"
+                  className="font-medium text-primary hover:underline"
+                >
                   Sign up free
                 </Link>
               </p>

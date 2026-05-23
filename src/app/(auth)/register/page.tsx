@@ -6,11 +6,26 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
-import { Eye, EyeOff, Zap, Mail, Lock, User, Building2, Check } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Zap,
+  Mail,
+  Lock,
+  User,
+  Building2,
+  Check,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { registerSchema, type RegisterInput } from "@/lib/validations";
 import { useAuthStore } from "@/store";
 import { toast } from "@/hooks/use-toast";
@@ -49,12 +64,20 @@ export default function RegisterPage() {
       const json = await res.json();
 
       if (!res.ok) {
-        toast({ title: "Registration failed", description: json.error, variant: "destructive" });
+        toast({
+          title: "Registration failed",
+          description: json.error,
+          variant: "destructive",
+        });
         return;
       }
 
       setUser(json.user as AuthUser);
-      toast({ title: "Account created!", description: "Welcome to ClientFlow 🎉", variant: "success" });
+      toast({
+        title: "Account created!",
+        description: "Welcome to ClientFlow 🎉",
+        variant: "success",
+      });
       router.push("/dashboard");
     } catch {
       toast({ title: "Something went wrong", variant: "destructive" });
@@ -94,7 +117,9 @@ export default function RegisterPage() {
           </ul>
         </div>
 
-        <p className="text-slate-600 text-sm">© 2024 ClientFlow. All rights reserved.</p>
+        <p className="text-slate-600 text-sm">
+          © 2026 ClientFlow. All rights reserved.
+        </p>
       </div>
 
       {/* Right Panel */}
@@ -114,8 +139,12 @@ export default function RegisterPage() {
 
           <Card className="border-0 shadow-none">
             <CardHeader className="px-0">
-              <CardTitle className="text-2xl font-bold">Create your account</CardTitle>
-              <CardDescription>Start your 14-day free trial, no credit card required</CardDescription>
+              <CardTitle className="text-2xl font-bold">
+                Create your account
+              </CardTitle>
+              <CardDescription>
+                Start your 14-day free trial, no credit card required
+              </CardDescription>
             </CardHeader>
             <CardContent className="px-0">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -124,27 +153,57 @@ export default function RegisterPage() {
                     <Label htmlFor="name">Full Name</Label>
                     <div className="relative">
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input id="name" placeholder="Alex Johnson" className="pl-10" {...register("name")} />
+                      <Input
+                        id="name"
+                        placeholder="Alex Johnson"
+                        className="pl-10"
+                        {...register("name")}
+                      />
                     </div>
-                    {errors.name && <p className="text-destructive text-sm">{errors.name.message}</p>}
+                    {errors.name && (
+                      <p className="text-destructive text-sm">
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="col-span-2 space-y-2">
-                    <Label htmlFor="workspaceName">Business / Workspace Name</Label>
+                    <Label htmlFor="workspaceName">
+                      Business / Workspace Name
+                    </Label>
                     <div className="relative">
                       <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input id="workspaceName" placeholder="My Studio" className="pl-10" {...register("workspaceName")} />
+                      <Input
+                        id="workspaceName"
+                        placeholder="My Studio"
+                        className="pl-10"
+                        {...register("workspaceName")}
+                      />
                     </div>
-                    {errors.workspaceName && <p className="text-destructive text-sm">{errors.workspaceName.message}</p>}
+                    {errors.workspaceName && (
+                      <p className="text-destructive text-sm">
+                        {errors.workspaceName.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="col-span-2 space-y-2">
                     <Label htmlFor="email">Email address</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-                      <Input id="email" type="email" placeholder="you@example.com" className="pl-10" {...register("email")} />
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        className="pl-10"
+                        {...register("email")}
+                      />
                     </div>
-                    {errors.email && <p className="text-destructive text-sm">{errors.email.message}</p>}
+                    {errors.email && (
+                      <p className="text-destructive text-sm">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="col-span-2 space-y-2">
@@ -163,28 +222,49 @@ export default function RegisterPage() {
                         onClick={() => setShowPassword(!showPassword)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                       >
-                        {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                        {showPassword ? (
+                          <EyeOff className="size-4" />
+                        ) : (
+                          <Eye className="size-4" />
+                        )}
                       </button>
                     </div>
-                    {errors.password && <p className="text-destructive text-sm">{errors.password.message}</p>}
+                    {errors.password && (
+                      <p className="text-destructive text-sm">
+                        {errors.password.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <Button type="submit" className="w-full" size="lg" loading={isSubmitting}>
+                <Button
+                  type="submit"
+                  className="w-full"
+                  size="lg"
+                  loading={isSubmitting}
+                >
                   Create free account
                 </Button>
 
                 <p className="text-xs text-center text-muted-foreground">
                   By creating an account, you agree to our{" "}
-                  <span className="text-primary cursor-pointer hover:underline">Terms of Service</span>{" "}
+                  <span className="text-primary cursor-pointer hover:underline">
+                    Terms of Service
+                  </span>{" "}
                   and{" "}
-                  <span className="text-primary cursor-pointer hover:underline">Privacy Policy</span>.
+                  <span className="text-primary cursor-pointer hover:underline">
+                    Privacy Policy
+                  </span>
+                  .
                 </p>
               </form>
 
               <p className="mt-6 text-center text-sm text-muted-foreground">
                 Already have an account?{" "}
-                <Link href="/login" className="font-medium text-primary hover:underline">
+                <Link
+                  href="/login"
+                  className="font-medium text-primary hover:underline"
+                >
                   Sign in
                 </Link>
               </p>
